@@ -1,1 +1,168 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>Nimo - Fashion Store</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f8fafc;
+      color: #111827;
+    }
+    header {
+      background: #111827;
+      color: white;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 { margin: 0; font-size: 26px; }
+    .cart { font-size: 18px; }
+    .hero {
+      padding: 28px 18px;
+      background: #e0e7ff;
+      text-align: center;
+    }
+    .hero h2 { margin: 0 0 8px; }
+    .search { padding: 16px; }
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    .categories {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 0 16px 16px;
+    }
+    .categories button {
+      border: 0;
+      background: white;
+      padding: 10px 14px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 16px;
+    }
+    .product {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px #0001;
+    }
+    .product img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      background: #e5e7eb;
+    }
+    .details { padding: 12px; }
+    .details h3 { margin: 0 0 8px; font-size: 16px; }
+    .price { font-weight: bold; color: #111827; }
+    .details button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      background: #111827;
+      color: white;
+      border: 0;
+      border-radius: 6px;
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Nimo</h1>
+    <div class="cart">🛒 <span id="count">0</span></div>
+  </header>
+
+  <section class="hero">
+    <h2>New Fashion Collection</h2>
+    <p>Discover your everyday style</p>
+  </section>
+
+  <div class="search">
+    <input id="search" placeholder="Search products..." oninput="showProducts()">
+  </div>
+
+  <div class="categories">
+    <button onclick="filter('All')">All</button>
+    <button onclick="filter('Shirt')">Shirts</button>
+    <button onclick="filter('T-shirt')">T-shirts</button>
+    <button onclick="filter('Jeans')">Jeans</button>
+    <button onclick="filter('Pant')">Pants</button>
+    <button onclick="filter('Shoes')">Shoes</button>
+  </div>
+
+  <main class="products" id="products"></main>
+
+  <footer>
+    <p>© 2026 Nimo Fashion Store</p>
+    <p>Contact: Your Shop Number</p>
+  </footer>
+
+  <script>
+    const items = [
+      {name:"Classic Shirt", category:"Shirt", price:599, image:"https://images.unsplash.com/photo-1603252109303-2751441dd157?w=500"},
+      {name:"Casual T-shirt", category:"T-shirt", price:399, image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"},
+      {name:"Denim Jeans", category:"Jeans", price:899, image:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=500"},
+      {name:"Casual Pant", category:"Pant", price:699, image:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=500"},
+      {name:"Sneakers", category:"Shoes", price:1299, image:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500"}
+    ];
+
+    let current = "All";
+    let cart = 0;
+
+    function filter(category) {
+      current = category;
+      showProducts();
+    }
+
+    function showProducts() {
+      const query = document.getElementById("search").value.toLowerCase();
+      const list = items.filter(item =>
+        (current === "All" || item.category === current) &&
+        item.name.toLowerCase().includes(query)
+      );
+
+      document.getElementById("products").innerHTML = list.map(item => `
+        <div class="product">
+          <img src="${item.image}" alt="${item.name}">
+          <div class="details">
+            <h3>${item.name}</h3>
+            <div class="price">₹${item.price}</div>
+            <button onclick="addCart()">Add to Cart</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function addCart() {
+      cart++;
+      document.getElementById("count").textContent = cart;
+      alert("Product added to cart!");
+    }
+
+    showProducts();
+  </script>
+</body>
+</html>
+
